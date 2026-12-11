@@ -1,16 +1,30 @@
 #!/usr/bin/env python3
-"""Test both generators against an exact analyzer constraint in clean packages."""
+"""Test both generators against exact analyzer versions in clean packages.
+
+Analyzer 14 needs Dart 3.13; older analyzers need Dart 3.12. With no arguments,
+the versions that work with the current SDK are tested.
+"""
 
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
 
-def main():
-    version = sys.argv[1] if len(sys.argv) > 1 else "11.0.0"
+def default_versions():
+    output = subprocess.run(
+        ["dart", "--version"], check=True, capture_output=True, text=True
+    )
+    match = re.search(r"(\d+)\.(\d+)", output.stdout + output.stderr)
+    if tuple(map(int, match.groups())) >= (3, 13):
+        return ["14.3.0", "14.7.0"]
+    return ["10.0.0", "11.0.0", "12.1.0", "13.3.0"]
+
+
+def test_version(version):
     repository = pathlib.Path(__file__).resolve().parent.parent
     for name in ("autoequal_gen", "equatable_gen"):
         with tempfile.TemporaryDirectory(prefix=f"{name}_compatibility_") as folder:
@@ -46,6 +60,11 @@ def main():
                 raise RuntimeError(f"Expected analyzer {version}, resolved {actual}")
             print(f"Testing {name} with analyzer {actual}", flush=True)
             subprocess.run(["dart", "test"], cwd=root, check=True)
+
+
+def main():
+    for version in sys.argv[1:] or default_versions():
+        test_version(version)
 
 
 if __name__ == "__main__":
