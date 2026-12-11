@@ -2,7 +2,8 @@ name: autoequal_gen
 description: |
   Code generator which can simplify work with 'equatable'.
   It will generate 'List<Object?> props' private extensions for all annotated classes.
-version: 0.10.0
+version: 0.9.5
+publish_to: none
 homepage: https://github.com/mrgnhnt96/autoequal
 issue_tracker: https://github.com/mrgnhnt96/autoequal/issues
 

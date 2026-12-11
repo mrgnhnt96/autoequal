@@ -15,7 +15,7 @@
 # a partial failure: what is already published or tagged is left alone.
 set -euo pipefail
 
-packages="equatable_annotations equatable_gen autoequal_gen"
+packages="equatable_annotations equatable_gen"
 
 force=
 dry_run=

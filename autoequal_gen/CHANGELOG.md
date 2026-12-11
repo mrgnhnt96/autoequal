@@ -1,4 +1,4 @@
-# 0.10.0 | 12.11.2026
+# Unreleased
 
 - Retain legacy annotations and generated extension names on analyzer 10–14.
 - Migrate to build 4 and 5, source_gen 4 and the modern analyzer element APIs.
