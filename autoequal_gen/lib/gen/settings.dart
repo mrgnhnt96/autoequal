@@ -1,7 +1,5 @@
 import 'settings_interface.dart';
 
-part 'settings.g.dart';
-
 class Settings implements SettingsInterface {
   const Settings({
     required this.includeGetters,
@@ -18,7 +16,7 @@ class Settings implements SettingsInterface {
   });
 
   factory Settings.fromJson(Map json) {
-    final settings = _$SettingsFromJson(json);
+    final settings = _settingsFromJson(json);
 
     final patterns = <String, List<String>>{};
 
@@ -44,7 +42,7 @@ class Settings implements SettingsInterface {
     return settings;
   }
 
-  Map<String, dynamic> toJson() => _$SettingsToJson(this);
+  Map<String, dynamic> toJson() => _settingsToJson(this);
 
   @override
   final bool autoInclude;
@@ -58,3 +56,21 @@ class Settings implements SettingsInterface {
   @override
   final bool includeGetters;
 }
+
+Settings _settingsFromJson(Map json) => Settings.defaults(
+  includeGetters: json['include_getters'] as bool? ?? false,
+  autoInclude: json['auto_include'] as bool? ?? false,
+  exclude:
+      (json['exclude'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+  include:
+      (json['include'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+);
+
+Map<String, dynamic> _settingsToJson(Settings instance) => <String, dynamic>{
+  'auto_include': instance.autoInclude,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'include_getters': instance.includeGetters,
+};

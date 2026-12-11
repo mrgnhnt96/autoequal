@@ -1,7 +1,10 @@
-## Unreleased
+## 1.4.0 | 12.11.26
 
-- Support analyzer 11–14 using `isOriginGetterSetter` in place of the removed
-  `FieldElement.isSynthetic` API.
+### Enhancements
+
+- Support analyzer 10–14 using `isOriginGetterSetter` in place of the removed
+  `FieldElement.isSynthetic` API. Analyzer 8 and 9 are no longer supported.
+- Support build 5.
 - Add regression coverage for annotation-driven generation, inherited fields,
   private/static fields and explicit getter inclusion.
 

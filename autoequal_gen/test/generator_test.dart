@@ -8,6 +8,7 @@ void main() {
   final files = {
     'private_class.dart': 'private_class.dart',
     'field_semantics.dart': 'field_semantics.dart',
+    'getter_override.dart': 'getter_override.dart',
   };
 
   for (final MapEntry(key: input, value: output) in files.entries) {

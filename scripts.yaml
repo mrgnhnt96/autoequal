@@ -17,16 +17,20 @@ build_runner:
 _packages:
   - equatable_annotations
   - equatable_gen
+  - autoequal_gen
 
 format: cd {$_packages} && dart format .
 analyze: cd {$_packages} && dart analyze .
 
 test:
-  gen: cd equatable_gen && sip test
+  gen:
+    (command):
+      - cd equatable_gen && sip test
+      - cd autoequal_gen && sip test
 
   e2e:
     (command):
-      - sh scripts/create_tests.sh
+      - bash scripts/create_tests.sh
       - |
         cd e2e_tests
         {$build_runner:build}
@@ -34,7 +38,7 @@ test:
         cd e2e_tests &&
         dart test --test-randomize-ordering-seed=random
 
-  analyzer: sh scripts/test_analyzer_versions.sh
+  analyzer: python3 -I scripts/test_generator_compatibility.py
 
 publish:
   (bail):
@@ -45,27 +49,42 @@ publish:
     - "{$analyze}"
     - |
       # Update pubspec versions
+      DIR=equatable_annotations
+      {$publish:pubspec}
+    - |
+      # Update pubspec versions
       DIR=equatable_gen
       {$publish:pubspec}
-
-      DIR=equatable_annotations
+    - |
+      # Update pubspec versions
+      DIR=autoequal_gen
       {$publish:pubspec}
 
     - |
       # Publishing to pub.dev
+      DIR=equatable_annotations
+      {$publish:_to-pub}
+    - |
+      # Publishing to pub.dev
       DIR=equatable_gen
       {$publish:_to-pub}
-
-      DIR=equatable_annotations
+    - |
+      # Publishing to pub.dev
+      DIR=autoequal_gen
       {$publish:_to-pub}
 
     - "{$publish:_commit}"
     - |
       # Tagging and pushing to origin
+      DIR=equatable_annotations
+      {$publish:tag}
+    - |
+      # Tagging and pushing to origin
       DIR=equatable_gen
       {$publish:tag}
-
-      DIR=equatable_annotations
+    - |
+      # Tagging and pushing to origin
+      DIR=autoequal_gen
       {$publish:tag}
 
     - "{$publish:_push}"

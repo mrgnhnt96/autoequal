@@ -1,8 +1,9 @@
-# Unreleased
+# 0.10.0 | 12.11.2026
 
-- Retain legacy annotations and generated extension names on analyzer 11–14.
-- Migrate to build 4, source_gen 4 and the modern analyzer element APIs.
+- Retain legacy annotations and generated extension names on analyzer 10–14.
+- Migrate to build 4 and 5, source_gen 4 and the modern analyzer element APIs.
 - Use source_gen's maintained TypeChecker instead of the vendored copy.
+- Honor `@ignore` / `@include` on getters that override a superclass field.
 - Add regression coverage for inherited fields and getter inclusion/exclusion.
 
 # 0.9.5 | 2.22.2025

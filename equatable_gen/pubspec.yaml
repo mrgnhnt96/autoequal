@@ -18,9 +18,9 @@ environment:
   sdk: ^3.9.0
 
 dependencies:
-  analyzer: ">=11.0.0 <15.0.0"
+  analyzer: ">=10.0.0 <15.0.0"
   equatable_annotations: ^1.2.0
-  build: ^4.0.3
+  build: ">=4.0.3 <6.0.0"
   code_builder: ^4.11.0
   change_case: ^2.2.0
   dart_style: ^3.1.3
